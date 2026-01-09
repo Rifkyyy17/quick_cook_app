@@ -1,14 +1,14 @@
 import '../models/recipe.dart';
 
 /// Recipe Service - handle recipe data
-/// Menggunakan dummy data dengan database yang lebih lengkap
+/// Menggunakan dummy data dengan real food images
 class RecipeService {
-  // Dummy recipe database dengan bahan-bahan yang lebih detail
+  // Dummy recipe database dengan real food images dari Unsplash
   final List<Recipe> _recipes = [
     Recipe(
       id: '1',
       name: 'Nasi Goreng',
-      imageUrl: 'assets/images/nasi_goreng.jpg',
+      imageUrl: 'https://images.unsplash.com/photo-1637759079728-3f900db7a782?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTl8fG5hc2klMjBnb3Jlbmd8ZW58MHx8MHx8fDA%3D', // Nasi Goreng
       rating: 4.8,
       ingredients: [
         'Nasi',
@@ -30,7 +30,7 @@ class RecipeService {
     Recipe(
       id: '2',
       name: 'Tumis Kangkung',
-      imageUrl: 'assets/images/tumis_kangkung.jpg',
+      imageUrl: 'https://images.unsplash.com/photo-1680676066605-08566beed799?q=80&w=800', // Stir fry vegetables
       rating: 4.5,
       ingredients: [
         'Kangkung',
@@ -51,7 +51,7 @@ class RecipeService {
     Recipe(
       id: '3',
       name: 'Burger Homemade',
-      imageUrl: 'assets/images/burger.jpg',
+      imageUrl: 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=800&q=80', // Burger
       rating: 4.6,
       ingredients: [
         'Roti',
@@ -73,7 +73,7 @@ class RecipeService {
     Recipe(
       id: '4',
       name: 'Roti Bakar Madu',
-      imageUrl: 'assets/images/roti_bakar.jpg',
+      imageUrl: 'https://images.unsplash.com/photo-1653194512065-ced623ac3cfc?q=80&w=2072&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D', // French toast
       rating: 4.7,
       ingredients: [
         'Roti',
@@ -92,7 +92,7 @@ class RecipeService {
     Recipe(
       id: '5',
       name: 'Telur Dadar',
-      imageUrl: 'assets/images/telur_dadar.jpg',
+      imageUrl: 'https://images.unsplash.com/photo-1525351484163-7529414344d8?w=800&q=80', // Omelette
       rating: 4.3,
       ingredients: [
         'Telur',
@@ -112,7 +112,7 @@ class RecipeService {
     Recipe(
       id: '6',
       name: 'Nasi Telur Kecap',
-      imageUrl: 'assets/images/nasi_telur.jpg',
+      imageUrl: 'https://images.unsplash.com/photo-1603133872878-684f208fb84b?w=800&q=80', // Rice with egg
       rating: 4.6,
       ingredients: [
         'Nasi',
@@ -132,7 +132,7 @@ class RecipeService {
     Recipe(
       id: '7',
       name: 'Omelet Keju',
-      imageUrl: 'assets/images/omelet.jpg',
+      imageUrl: 'https://images.unsplash.com/photo-1612929633738-8fe44f7ec841?w=800&q=80', // Cheese omelette
       rating: 4.4,
       ingredients: [
         'Telur',
@@ -152,7 +152,7 @@ class RecipeService {
     Recipe(
       id: '8',
       name: 'Roti Panggang Keju',
-      imageUrl: 'assets/images/roti_keju.jpg',
+      imageUrl: 'https://images.unsplash.com/photo-1528735602780-2552fd46c7af?w=800&q=80', // Grilled cheese sandwich
       rating: 4.5,
       ingredients: [
         'Roti',
@@ -171,7 +171,7 @@ class RecipeService {
     Recipe(
       id: '9',
       name: 'Nasi Putih + Telur Ceplok',
-      imageUrl: 'assets/images/nasi_telur_ceplok.jpg',
+      imageUrl: 'https://images.unsplash.com/photo-1512058564366-18510be2db19?w=800&q=80', // Fried egg with rice
       rating: 4.7,
       ingredients: [
         'Nasi',
@@ -190,7 +190,7 @@ class RecipeService {
     Recipe(
       id: '10',
       name: 'Tumis Sayuran',
-      imageUrl: 'assets/images/tumis_sayur.jpg',
+      imageUrl: 'https://images.unsplash.com/photo-1540420773420-3366772f4999?w=800&q=80', // Stir fried vegetables
       rating: 4.4,
       ingredients: [
         'Sayuran',
@@ -210,7 +210,7 @@ class RecipeService {
     Recipe(
       id: '11',
       name: 'Sandwich Telur',
-      imageUrl: 'assets/images/sandwich.jpg',
+      imageUrl: 'https://images.unsplash.com/photo-1528735602780-2552fd46c7af?w=800&q=80', // Egg sandwich
       rating: 4.5,
       ingredients: [
         'Roti',
@@ -230,7 +230,7 @@ class RecipeService {
     Recipe(
       id: '12',
       name: 'Sosis Goreng Kecap',
-      imageUrl: 'assets/images/sosis_goreng.jpg',
+      imageUrl: 'https://images.unsplash.com/photo-1671452443552-3ed5548b71a9?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTl8fHNvc2lzJTIwZ29yZW5nJTIwa2VjYXB8ZW58MHx8MHx8fDA%3D', // Sausages
       rating: 4.3,
       ingredients: [
         'Sosis',
@@ -250,7 +250,7 @@ class RecipeService {
     Recipe(
       id: '13',
       name: 'Nasi Goreng Sosis',
-      imageUrl: 'assets/images/nasgor_sosis.jpg',
+      imageUrl: 'https://images.unsplash.com/photo-1603133872878-684f208fb84b?w=800&q=80', // Fried rice with sausage
       rating: 4.8,
       ingredients: [
         'Nasi',
@@ -272,7 +272,7 @@ class RecipeService {
     Recipe(
       id: '14',
       name: 'Kentang Goreng',
-      imageUrl: 'assets/images/kentang_goreng.jpg',
+      imageUrl: 'https://images.unsplash.com/photo-1573080496219-bb080dd4f877?w=800&q=80', // French fries
       rating: 4.6,
       ingredients: [
         'Kentang',
@@ -290,7 +290,7 @@ class RecipeService {
     Recipe(
       id: '15',
       name: 'Tumis Kangkung Telur',
-      imageUrl: 'assets/images/kangkung_telur.jpg',
+      imageUrl: 'https://media.istockphoto.com/id/2241303405/id/foto/piring-panas-kangkung-dengan-telur-puyuh-tampilan-atas-bawah.webp?a=1&b=1&s=612x612&w=0&k=20&c=Bcnoj_EztQIWY8s1geyVoLz_Q-e_XpHShJrOTUIhCfA=', // Kangkung with egg
       rating: 4.7,
       ingredients: [
         'Kangkung',

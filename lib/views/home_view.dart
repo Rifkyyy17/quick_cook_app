@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../utils/app_constants.dart';
+import '../utils/recipe_image_helper.dart';
 import '../viewmodels/recipe_viewmodel.dart';
 import 'recipe_detail_view.dart';
 import 'favorite_view.dart';
@@ -69,7 +70,7 @@ class _HomeViewState extends State<HomeView> {
           children: [
             // Header dengan logo
             Container(
-              color: AppConstants.white,
+              color: AppConstants.primaryGreen,
               padding: const EdgeInsets.all(AppConstants.defaultPadding),
               child: Column(
                 children: [
@@ -77,7 +78,7 @@ class _HomeViewState extends State<HomeView> {
                     children: [
                       Icon(
                         Icons.restaurant_menu,
-                        color: AppConstants.primaryGreen,
+                        color: AppConstants.white,
                         size: 32,
                       ),
                       const SizedBox(width: 8),
@@ -86,7 +87,7 @@ class _HomeViewState extends State<HomeView> {
                         style: TextStyle(
                           fontSize: 20,
                           fontWeight: FontWeight.bold,
-                          color: AppConstants.primaryGreen,
+                          color: AppConstants.white,
                         ),
                       ),
                     ],
@@ -98,7 +99,7 @@ class _HomeViewState extends State<HomeView> {
                       'Masak cepat dari apa yang ada',
                       style: TextStyle(
                         fontSize: 12,
-                        color: AppConstants.textGrey,
+                        color: AppConstants.white,
                       ),
                     ),
                   ),
@@ -119,7 +120,7 @@ class _HomeViewState extends State<HomeView> {
                         hintText: 'Telur, Nasi goreng, Kangkung . . .',
                         prefixIcon: const Icon(Icons.search),
                         filled: true,
-                        fillColor: AppConstants.white,
+                        fillColor: AppConstants.primaryGreen.withOpacity(0.1),
                         border: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(AppConstants.buttonRadius),
                           borderSide: BorderSide.none,
@@ -159,7 +160,7 @@ class _HomeViewState extends State<HomeView> {
                   label: const Text('Gunakan foto'),
                   style: ElevatedButton.styleFrom(
                     backgroundColor: AppConstants.primaryGreen,
-                    foregroundColor: AppConstants.white,
+                    foregroundColor: const Color.fromARGB(255, 255, 255, 255),
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(AppConstants.buttonRadius),
                     ),
@@ -296,21 +297,92 @@ class _RecipeCard extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            // Image placeholder
+            // Real image from network
             Container(
               height: 120,
               decoration: BoxDecoration(
-                color: AppConstants.primaryGreen.withOpacity(0.2),
                 borderRadius: const BorderRadius.only(
                   topLeft: Radius.circular(AppConstants.defaultRadius),
                   topRight: Radius.circular(AppConstants.defaultRadius),
                 ),
               ),
-              child: const Center(
-                child: Icon(
-                  Icons.restaurant,
-                  size: 50,
-                  color: AppConstants.primaryGreen,
+              child: ClipRRect(
+                borderRadius: const BorderRadius.only(
+                  topLeft: Radius.circular(AppConstants.defaultRadius),
+                  topRight: Radius.circular(AppConstants.defaultRadius),
+                ),
+                child: Image.network(
+                  imageUrl,
+                  height: 120,
+                  width: double.infinity,
+                  fit: BoxFit.cover,
+                  loadingBuilder: (context, child, loadingProgress) {
+                    if (loadingProgress == null) return child;
+                    return Container(
+                      decoration: BoxDecoration(
+                        gradient: LinearGradient(
+                          begin: Alignment.topLeft,
+                          end: Alignment.bottomRight,
+                          colors: RecipeImageHelper.getGradientColors(recipeName),
+                        ),
+                      ),
+                      child: Center(
+                        child: CircularProgressIndicator(
+                          value: loadingProgress.expectedTotalBytes != null
+                              ? loadingProgress.cumulativeBytesLoaded /
+                                  loadingProgress.expectedTotalBytes!
+                              : null,
+                          color: AppConstants.primaryGreen,
+                        ),
+                      ),
+                    );
+                  },
+                  errorBuilder: (context, error, stackTrace) {
+                    // Fallback to gradient placeholder if image fails to load
+                    return Container(
+                      decoration: BoxDecoration(
+                        gradient: LinearGradient(
+                          begin: Alignment.topLeft,
+                          end: Alignment.bottomRight,
+                          colors: RecipeImageHelper.getGradientColors(recipeName),
+                        ),
+                      ),
+                      child: Stack(
+                        children: [
+                          Positioned.fill(
+                            child: CustomPaint(
+                              painter: _FoodPatternPainter(),
+                            ),
+                          ),
+                          Positioned(
+                            right: 10,
+                            bottom: 10,
+                            child: Opacity(
+                              opacity: 0.3,
+                              child: Text(
+                                RecipeImageHelper.getBackgroundEmoji(recipeName),
+                                style: const TextStyle(fontSize: 50),
+                              ),
+                            ),
+                          ),
+                          Center(
+                            child: Container(
+                              padding: const EdgeInsets.all(12),
+                              decoration: BoxDecoration(
+                                color: Colors.white.withOpacity(0.3),
+                                shape: BoxShape.circle,
+                              ),
+                              child: Icon(
+                                RecipeImageHelper.getIcon(recipeName),
+                                size: 40,
+                                color: AppConstants.primaryGreen,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    );
+                  },
                 ),
               ),
             ),
@@ -355,4 +427,24 @@ class _RecipeCard extends StatelessWidget {
       ),
     );
   }
+}
+
+/// Custom Painter untuk membuat pattern food icons
+class _FoodPatternPainter extends CustomPainter {
+  @override
+  void paint(Canvas canvas, Size size) {
+    final paint = Paint()
+      ..color = Colors.white.withOpacity(0.1)
+      ..style = PaintingStyle.fill;
+
+    // Draw small circles as pattern
+    for (double x = 0; x < size.width; x += 30) {
+      for (double y = 0; y < size.height; y += 30) {
+        canvas.drawCircle(Offset(x, y), 2, paint);
+      }
+    }
+  }
+
+  @override
+  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
 }

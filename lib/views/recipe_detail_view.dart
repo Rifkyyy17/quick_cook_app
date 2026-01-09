@@ -60,22 +60,44 @@ class _RecipeDetailViewState extends State<RecipeDetailView> {
                 pinned: true,
                 backgroundColor: AppConstants.primaryGreen,
                 flexibleSpace: FlexibleSpaceBar(
-                  background: Container(
-                    color: AppConstants.primaryGreen.withOpacity(0.3),
-                    child: const Center(
-                      child: Icon(
-                        Icons.restaurant,
-                        size: 100,
-                        color: AppConstants.primaryGreen,
-                      ),
-                    ),
+                  background: Image.network(
+                    recipe.imageUrl,
+                    fit: BoxFit.cover,
+                    loadingBuilder: (context, child, loadingProgress) {
+                      if (loadingProgress == null) return child;
+                      return Container(
+                        color: AppConstants.primaryGreen.withOpacity(0.3),
+                        child: Center(
+                          child: CircularProgressIndicator(
+                            value: loadingProgress.expectedTotalBytes != null
+                                ? loadingProgress.cumulativeBytesLoaded /
+                                    loadingProgress.expectedTotalBytes!
+                                : null,
+                            color: AppConstants.white,
+                          ),
+                        ),
+                      );
+                    },
+                    errorBuilder: (context, error, stackTrace) {
+                      return Container(
+                        color: AppConstants.primaryGreen.withOpacity(0.3),
+                        child: const Center(
+                          child: Icon(
+                            Icons.restaurant,
+                            size: 100,
+                            color: AppConstants.primaryGreen,
+                          ),
+                        ),
+                      );
+                    },
                   ),
                 ),
               ),
               
               // Content
-              SliverList(
-                delegate: SliverChildListDelegate.fixed([
+              SliverToBoxAdapter(
+                child: Column(
+                  children: [
                   Container(
                     color: AppConstants.white,
                     padding: const EdgeInsets.all(AppConstants.defaultPadding),
@@ -241,7 +263,8 @@ class _RecipeDetailViewState extends State<RecipeDetailView> {
                       ],
                     ),
                   ),
-                ]),
+                  ],
+                ),
               ),
             ],
           );
